@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "online.ddpkit/ddpkit",
+  "title": "DDPKit",
+  "description": "10-digit EU TARIC, UK Trade Tariff, and US HTS lookup plus 2026 DDP landed-cost calculator.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ddpkit.online",
+  "icons": [
+    {
+      "src": "https://ddpkit.online/icon-light.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "light"
+    },
+    {
+      "src": "https://ddpkit.online/icon-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ddpkit.online/mcp"
+    }
+  ]
+}
