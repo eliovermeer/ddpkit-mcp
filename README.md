@@ -2,21 +2,20 @@
 
 [![DDPKit MCP connector](https://glama.ai/mcp/connectors/online.ddpkit/ddpkit/badges/score.svg)](https://glama.ai/mcp/connectors/online.ddpkit/ddpkit)
 
-Remote Model Context Protocol (MCP) server for 10-digit EU TARIC, UK Trade Tariff, and US HTS code lookup and 2026 Delivered Duty Paid (DDP) landed-cost estimation inside ChatGPT, Claude Code, and Cursor.
+Free EU 27 TARIC, UK Trade Tariff, and US 2026 HTSUS 10-digit lookup and Delivered Duty Paid (DDP) landed-cost calculator — available both on the web (zero signup) and as a remote Streamable HTTP MCP server for ChatGPT, Claude Code, and Cursor.
 
+- **Free Web Calculator**: https://ddpkit.online/calculator
 - **Remote MCP Endpoint**: https://ddpkit.online/mcp
-- **Website**: https://ddpkit.online
 - **ChatGPT & MCP Setup Guide**: https://ddpkit.online/chatgpt-mcp
 - **2026 EU, UK & US Tariff Rules**: https://ddpkit.online/2026-tariff-rules
-- **Account & Credits**: https://ddpkit.online/account
+- **Free SimplyDuty & Border.bot Alternative**: https://ddpkit.online/alternatives/free-simplyduty-borderbot-alternative
+- **2026 欧盟小包 DDP 中文计算器**: https://ddpkit.online/zh/eu-2026-ddp-calculator
 - **Official MCP Registry**: `online.ddpkit/ddpkit`
 - **Glama Connector**: https://glama.ai/mcp/connectors/online.ddpkit/ddpkit
-- **Privacy Policy**: https://ddpkit.online/privacy
-- **Terms of Service**: https://ddpkit.online/terms
 
-## Coverage
+## Coverage (Rules Verified Dec 31, 2026)
 
-- **European Union (EU 27 + XI)**: Live TARIC rates, 2026 EUR 3 low-value customs duty (`Regulation (EU) 2026/382`), EUR 2 Union handling fee (`Regulation (EU) 2026/2108` & `2026/2152`), and member-state VAT rules across IOSS and non-IOSS DDP flows (see https://ddpkit.online/2026-tariff-rules for VAT taxable base guidance notes).
+- **European Union (EU 27 + XI)**: Live TARIC rates, 2026 EUR 3 low-value customs duty (`Regulation (EU) 2026/382`), EUR 2 Union handling fee (`Regulation (EU) 2026/2108` & `2026/2152`, included in Non-IOSS import VAT base under EU VAT Directive Art. 86(1)(b)), and active anti-dumping alerts across IOSS (€46.65 sample) and Non-IOSS DDP (€47.60 sample).
 - **United Kingdom (GB)**: Live HMRC Trade Tariff duties, UK VAT rules, and GBP 135 low-value consignment thresholds.
 - **United States (US)**: Synced 2026 USITC HTSUS 10-digit schedule with Column 1 rates, Section 321 suspension handling, and Chapter 99 Section 301 / `9903.01` / 232 surcharge flags.
 
