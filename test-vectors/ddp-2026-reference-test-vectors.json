@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "ddp-2026-reference-test-vectors",
+  "updatedAt": "2026-12-31",
+  "verifiedAtUtc": "2026-12-31T10:22:56.208Z",
+  "verifiedAgainst": "https://ddpkit.online/api/estimate",
+  "license": "CC-BY-4.0",
+  "publisher": {
+    "brand": "DDPKit",
+    "website": "https://ddpkit.online",
+    "mcpEndpoint": "https://ddpkit.online/mcp",
+    "mcpRegistryId": "online.ddpkit/ddpkit",
+    "mcpRepo": "https://github.com/eliovermeer/ddpkit-mcp",
+    "calculatorEn": "https://ddpkit.online/calculator",
+    "calculatorZh": "https://ddpkit.online/zh/eu-2026-ddp-calculator",
+    "rulesPage": "https://ddpkit.online/2026-tariff-rules",
+    "chatgptGuide": "https://ddpkit.online/chatgpt-mcp",
+    "alternativesPage": "https://ddpkit.online/alternatives/free-simplyduty-borderbot-alternative"
+  },
+  "vectorCount": 14,
+  "vectors": [
+    {
+      "id": "eu_de_eur35_non_ioss",
+      "label": "EU DE EUR 35 Non-IOSS DDP (EUR 3 duty + EUR 2 handling fee in 19% VAT base)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "goodsValue": 35,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 35,
+        "shippingAndInsurance": 0,
+        "customsValue": 35,
+        "customsDuty": 3,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 1 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 2,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 1 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 40,
+        "vatRatePct": 19,
+        "vatAmount": 7.6,
+        "vatRule": "Non-IOSS DDP: 19% DE standard VAT on (intrinsic + shipping/insurance + EUR 3.00 duty + EUR 2.00 Union handling fee)",
+        "totalTaxesAndFees": 12.6,
+        "totalDdpCost": 47.6,
+        "effectiveTaxRatePct": 36,
+        "alerts": [
+          "VAT calculated at DE standard rate (19%). Reduced rate 7% (basic food, books, periodicals, select medical aids)."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_de_eur35_ioss",
+      "label": "EU DE EUR 35 IOSS (seller absorbs EUR 5 flat fees, VAT on EUR 35 only)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "goodsValue": 35,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "ioss",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 35,
+        "shippingAndInsurance": 0,
+        "customsValue": 35,
+        "customsDuty": 3,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 1 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 2,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 1 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 35,
+        "vatRatePct": 19,
+        "vatAmount": 6.65,
+        "vatRule": "IOSS POS VAT: 19% DE standard VAT on (intrinsic + shipping/insurance) assuming seller absorbs EUR 3.00 duty and EUR 2.00 Union handling fee",
+        "totalTaxesAndFees": 11.65,
+        "totalDdpCost": 46.65,
+        "effectiveTaxRatePct": 33.29,
+        "alerts": [
+          "VAT calculated at DE standard rate (19%). Reduced rate 7% (basic food, books, periodicals, select medical aids).",
+          "IOSS clearance: assumes the seller absorbs the EUR 3.00 duty and EUR 2.00 Union handling fee without increasing customer checkout consideration; if passed on at checkout, IOSS VAT applies to them under EU VAT Directive Arts. 73 & 78(1)(b)."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_hu_eur35_non_ioss",
+      "label": "EU HU EUR 35 Non-IOSS DDP (highest EU 27% VAT)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "HU",
+        "originCountry": "CN",
+        "goodsValue": 35,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "HU",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 35,
+        "shippingAndInsurance": 0,
+        "customsValue": 35,
+        "customsDuty": 3,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 1 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 2,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 1 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 40,
+        "vatRatePct": 27,
+        "vatAmount": 10.8,
+        "vatRule": "Non-IOSS DDP: 27% HU standard VAT on (intrinsic + shipping/insurance + EUR 3.00 duty + EUR 2.00 Union handling fee)",
+        "totalTaxesAndFees": 15.8,
+        "totalDdpCost": 50.8,
+        "effectiveTaxRatePct": 45.14,
+        "alerts": [
+          "VAT calculated at HU standard rate (27%). Reduced rates 18% (dairy, bakery) and 5% (medicines, books, select basic foods)."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_lu_eur35_non_ioss",
+      "label": "EU LU EUR 35 Non-IOSS DDP (lowest EU 17% VAT)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "LU",
+        "originCountry": "CN",
+        "goodsValue": 35,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "LU",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 35,
+        "shippingAndInsurance": 0,
+        "customsValue": 35,
+        "customsDuty": 3,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 1 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 2,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 1 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 40,
+        "vatRatePct": 17,
+        "vatAmount": 6.8,
+        "vatRule": "Non-IOSS DDP: 17% LU standard VAT on (intrinsic + shipping/insurance + EUR 3.00 duty + EUR 2.00 Union handling fee)",
+        "totalTaxesAndFees": 11.8,
+        "totalDdpCost": 46.8,
+        "effectiveTaxRatePct": 33.71,
+        "alerts": [
+          "VAT calculated at LU standard rate (17%). Reduced rates 14%, 8%, and 3% super-reduced (food, books, children's apparel/footwear, pharma)."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_de_eur60_ship5_3lines_non_ioss",
+      "label": "EU DE EUR 60 + EUR 5 shipping, 3 tariff lines Non-IOSS DDP",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "goodsValue": 60,
+        "currency": "EUR",
+        "shippingCost": 5,
+        "distinctTariffLines": 3,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 60,
+        "shippingAndInsurance": 5,
+        "customsValue": 65,
+        "customsDuty": 9,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 3 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 6,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 3 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 80,
+        "vatRatePct": 19,
+        "vatAmount": 15.2,
+        "vatRule": "Non-IOSS DDP: 19% DE standard VAT on (intrinsic + shipping/insurance + EUR 9.00 duty + EUR 6.00 Union handling fee)",
+        "totalTaxesAndFees": 30.2,
+        "totalDdpCost": 95.2,
+        "effectiveTaxRatePct": 46.46,
+        "alerts": [
+          "VAT calculated at DE standard rate (19%). Reduced rate 7% (basic food, books, periodicals, select medical aids)."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_de_eur60_ship5_3lines_ioss",
+      "label": "EU DE EUR 60 + EUR 5 shipping, 3 tariff lines IOSS (seller absorbs EUR 15 fees)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "goodsValue": 60,
+        "currency": "EUR",
+        "shippingCost": 5,
+        "distinctTariffLines": 3,
+        "clearanceScheme": "ioss",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 60,
+        "shippingAndInsurance": 5,
+        "customsValue": 65,
+        "customsDuty": 9,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 3 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 6,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 3 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 65,
+        "vatRatePct": 19,
+        "vatAmount": 12.35,
+        "vatRule": "IOSS POS VAT: 19% DE standard VAT on (intrinsic + shipping/insurance) assuming seller absorbs EUR 9.00 duty and EUR 6.00 Union handling fee",
+        "totalTaxesAndFees": 27.35,
+        "totalDdpCost": 92.35,
+        "effectiveTaxRatePct": 42.08,
+        "alerts": [
+          "VAT calculated at DE standard rate (19%). Reduced rate 7% (basic food, books, periodicals, select medical aids).",
+          "IOSS clearance: assumes the seller absorbs the EUR 9.00 duty and EUR 6.00 Union handling fee without increasing customer checkout consideration; if passed on at checkout, IOSS VAT applies to them under EU VAT Directive Arts. 73 & 78(1)(b)."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_de_eur200_b2c",
+      "label": "EU DE EUR 200 B2C (> EUR 150 ad-valorem TARIC MFN + EUR 2 Union handling fee)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "goodsValue": 200,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C High-Value Consignment (> EUR 150 intrinsic value)",
+        "intrinsicValue": 200,
+        "shippingAndInsurance": 0,
+        "customsValue": 200,
+        "customsDuty": 24,
+        "customsDutyRule": "Third-country MFN duty (12.00 %) on CIF customs value (measure 103)",
+        "unionHandlingFee": 2,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 1 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 226,
+        "vatRatePct": 19,
+        "vatAmount": 42.94,
+        "vatRule": "19% DE import VAT on (CIF customs value + customs duty + Union handling fee)",
+        "totalTaxesAndFees": 68.94,
+        "totalDdpCost": 268.94,
+        "effectiveTaxRatePct": 34.47,
+        "alerts": [
+          "VAT calculated at DE standard rate (19%). Reduced rate 7% (basic food, books, periodicals, select medical aids)."
+        ],
+        "citations": [
+          {
+            "code": "R1734/96",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31996R1734",
+            "title": "NC - 01.01.1997"
+          },
+          {
+            "code": "R2658/87",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31987R2658",
+            "title": "NC - 1988"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_de_eur200_b2b",
+      "label": "EU DE EUR 200 B2B commercial (TARIC MFN duty, EUR 0 Union handling fee)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "goodsValue": 200,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2b_commercial"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "DE",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2B Commercial Import (CIF standard tariff)",
+        "intrinsicValue": 200,
+        "shippingAndInsurance": 0,
+        "customsValue": 200,
+        "customsDuty": 24,
+        "customsDutyRule": "Third-country MFN duty (12.00 %) on CIF customs value (measure 103)",
+        "unionHandlingFee": 0,
+        "unionHandlingFeeRule": null,
+        "vatBase": 224,
+        "vatRatePct": 19,
+        "vatAmount": 42.56,
+        "vatRule": "19% DE import VAT on (CIF customs value + customs duty)",
+        "totalTaxesAndFees": 66.56,
+        "totalDdpCost": 266.56,
+        "effectiveTaxRatePct": 33.28,
+        "alerts": [
+          "VAT calculated at DE standard rate (19%). Reduced rate 7% (basic food, books, periodicals, select medical aids)."
+        ],
+        "citations": [
+          {
+            "code": "R1734/96",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31996R1734",
+            "title": "NC - 01.01.1997"
+          },
+          {
+            "code": "R2658/87",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A31987R2658",
+            "title": "NC - 1988"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "eu_xi_eur35_non_ioss",
+      "label": "Northern Ireland XI EUR 35 Non-IOSS DDP (Windsor Framework EU TARIC + UK 20% VAT)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "XI",
+        "originCountry": "CN",
+        "goodsValue": 35,
+        "currency": "EUR",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "clearanceScheme": "non_ioss_ddp",
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "EU",
+        "destinationCountry": "XI",
+        "originCountry": "CN",
+        "currency": "EUR",
+        "thresholdPath": "EU 2026 B2C Low-Value Consignment (<= EUR 150 intrinsic value)",
+        "intrinsicValue": 35,
+        "shippingAndInsurance": 0,
+        "customsValue": 35,
+        "customsDuty": 3,
+        "customsDutyRule": "EUR 3.00 low-value customs duty x 1 distinct tariff line(s) under Regulation (EU) 2026/382 (measure 107)",
+        "unionHandlingFee": 2,
+        "unionHandlingFeeRule": "EUR 2.00 non-refundable Union handling fee x 1 distinct tariff line(s) under Regulation (EU) 2026/2108 & 2026/2152 (measure 800); included in import VAT base under EU VAT Directive Art. 86(1)(b)",
+        "vatBase": 40,
+        "vatRatePct": 20,
+        "vatAmount": 8,
+        "vatRule": "Non-IOSS DDP: 20% XI standard VAT on (intrinsic + shipping/insurance + EUR 3.00 duty + EUR 2.00 Union handling fee)",
+        "totalTaxesAndFees": 13,
+        "totalDdpCost": 48,
+        "effectiveTaxRatePct": 37.14,
+        "alerts": [
+          "Northern Ireland (XI) applies EU TARIC customs measures alongside the UK standard 20% VAT rate under the Windsor Framework."
+        ],
+        "citations": [
+          {
+            "code": "R0382/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0382",
+            "title": "elimination of the threshold-based customs duty relief and introducing a EUR 3 customs duty"
+          },
+          {
+            "code": "R2108/26",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R2108",
+            "title": "establishing the Union Customs Code and the EUCA and UHF"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "uk_gb_gbp80_b2c",
+      "label": "UK GB GBP 80 B2C (<= GBP 135 relief: GBP 0 duty + 20% UK VAT)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "GB",
+        "originCountry": "CN",
+        "goodsValue": 80,
+        "currency": "GBP",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "UK",
+        "destinationCountry": "GB",
+        "originCountry": "CN",
+        "currency": "GBP",
+        "thresholdPath": "UK B2C Low-Value Consignment (<= GBP 135 intrinsic value)",
+        "intrinsicValue": 80,
+        "shippingAndInsurance": 0,
+        "customsValue": 80,
+        "customsDuty": 0,
+        "customsDutyRule": "GBP 0.00 customs duty (UK <= GBP 135 consignment relief)",
+        "unionHandlingFee": 0,
+        "unionHandlingFeeRule": null,
+        "vatBase": 80,
+        "vatRatePct": 20,
+        "vatAmount": 16,
+        "vatRule": "UK Point-of-Sale (POS) VAT at 20% (HMRC measure 305) on goods + shipping/insurance",
+        "totalTaxesAndFees": 16,
+        "totalDdpCost": 96,
+        "effectiveTaxRatePct": 20,
+        "alerts": [
+          "Commodity has a conditional UK VAT zero rate (VATZ) option (e.g., qualifying children's apparel); calculated at standard rate unless VATZ eligibility applies."
+        ],
+        "citations": [],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "uk_gb_gbp200_b2c",
+      "label": "UK GB GBP 200 B2C (> GBP 135 UKGT MFN duty + 20% import VAT)",
+      "input": {
+        "tariffCode": "6109100010",
+        "destinationCountry": "GB",
+        "originCountry": "CN",
+        "goodsValue": 200,
+        "currency": "GBP",
+        "shippingCost": 0,
+        "distinctTariffLines": 1,
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100010",
+        "jurisdiction": "UK",
+        "destinationCountry": "GB",
+        "originCountry": "CN",
+        "currency": "GBP",
+        "thresholdPath": "UK Import (> GBP 135 intrinsic value, CIF)",
+        "intrinsicValue": 200,
+        "shippingAndInsurance": 0,
+        "customsValue": 200,
+        "customsDuty": 24,
+        "customsDutyRule": "UK Global Tariff MFN duty (12.00 %) on CIF customs value (measure 103)",
+        "unionHandlingFee": 0,
+        "unionHandlingFeeRule": null,
+        "vatBase": 224,
+        "vatRatePct": 20,
+        "vatAmount": 44.8,
+        "vatRule": "UK import VAT at 20% (HMRC measure 305) on (CIF customs value + customs duty)",
+        "totalTaxesAndFees": 68.8,
+        "totalDdpCost": 268.8,
+        "effectiveTaxRatePct": 34.4,
+        "alerts": [
+          "Commodity has a conditional UK VAT zero rate (VATZ) option (e.g., qualifying children's apparel); calculated at standard rate unless VATZ eligibility applies."
+        ],
+        "citations": [
+          {
+            "code": "S.I. 2020/1430",
+            "url": "https://www.legislation.gov.uk/uksi/2020/1430",
+            "title": "The Customs Tariff (Establishment) (EU Exit) Regulations 2020"
+          }
+        ],
+        "dataSnapshotDate": "2026-12-30"
+      }
+    },
+    {
+      "id": "us_cn_tshirt_6109100004_usd50",
+      "label": "US CN USD 50 + USD 10 shipping cotton T-shirt (6109100004 Col 1 + Sec 321 suspended)",
+      "input": {
+        "tariffCode": "6109100004",
+        "destinationCountry": "US",
+        "originCountry": "CN",
+        "goodsValue": 50,
+        "currency": "USD",
+        "shippingCost": 10,
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6109100004",
+        "jurisdiction": "US",
+        "destinationCountry": "US",
+        "originCountry": "CN",
+        "currency": "USD",
+        "thresholdPath": "US Import (Section 321 de minimis suspended, FOB customs value)",
+        "intrinsicValue": 50,
+        "shippingAndInsurance": 10,
+        "customsValue": 50,
+        "customsDuty": 8.25,
+        "customsDutyRule": "USITC Column 1 General Rate: 16.5% on FOB customs value",
+        "unionHandlingFee": 0,
+        "unionHandlingFeeRule": null,
+        "vatBase": 0,
+        "vatRatePct": 0,
+        "vatAmount": 0,
+        "vatRule": "No US federal VAT (US state sales tax, MPF, and HMF are excluded)",
+        "totalTaxesAndFees": 8.25,
+        "totalDdpCost": 68.25,
+        "effectiveTaxRatePct": 16.5,
+        "alerts": [
+          "US Section 321 ($800 de minimis) exemption is suspended in 2026: duties and formal/informal entry fees apply from $0.",
+          "US Chapter 99 / Section 301 / 232 surcharge alert for origin CN: check additional tariffs under 9903.88.* / 9903.01.* on top of Column 1 General Rate."
+        ],
+        "citations": [
+          {
+            "code": "USITC HTS 6109.10.00.04",
+            "url": "https://hts.usitc.gov/",
+            "title": "USITC HTSUS Revision 2026HTSRev24"
+          }
+        ],
+        "dataSnapshotDate": "2026HTSRev24"
+      }
+    },
+    {
+      "id": "us_cn_footwear_6404112030_usd80",
+      "label": "US CN USD 80 + USD 12 shipping men's footwear (6404112030 with 9903.41.10 footnote)",
+      "input": {
+        "tariffCode": "6404112030",
+        "destinationCountry": "US",
+        "originCountry": "CN",
+        "goodsValue": 80,
+        "currency": "USD",
+        "shippingCost": 12,
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "6404112030",
+        "jurisdiction": "US",
+        "destinationCountry": "US",
+        "originCountry": "CN",
+        "currency": "USD",
+        "thresholdPath": "US Import (Section 321 de minimis suspended, FOB customs value)",
+        "intrinsicValue": 80,
+        "shippingAndInsurance": 12,
+        "customsValue": 80,
+        "customsDuty": 8.4,
+        "customsDutyRule": "USITC Column 1 General Rate: 10.5% on FOB customs value",
+        "unionHandlingFee": 0,
+        "unionHandlingFeeRule": null,
+        "vatBase": 0,
+        "vatRatePct": 0,
+        "vatAmount": 0,
+        "vatRule": "No US federal VAT (US state sales tax, MPF, and HMF are excluded)",
+        "totalTaxesAndFees": 8.4,
+        "totalDdpCost": 100.4,
+        "effectiveTaxRatePct": 10.5,
+        "alerts": [
+          "US Section 321 ($800 de minimis) exemption is suspended in 2026: duties and formal/informal entry fees apply from $0.",
+          "US Chapter 99 / Section 301 / 232 surcharge alert for origin CN: check additional tariffs under 9903.41.10 on top of Column 1 General Rate."
+        ],
+        "citations": [
+          {
+            "code": "USITC HTS 6404.11.20.30",
+            "url": "https://hts.usitc.gov/",
+            "title": "USITC HTSUS Revision 2026HTSRev24"
+          },
+          {
+            "code": "9903.41.10",
+            "url": "https://hts.usitc.gov/",
+            "title": "USITC Chapter 99 additional duty heading"
+          }
+        ],
+        "dataSnapshotDate": "2026HTSRev24"
+      }
+    },
+    {
+      "id": "us_cn_diary_4820102010_usd25",
+      "label": "US CN USD 25 + USD 5 shipping diary/notebook (4820102010 Free Col 1 + 9903.90.08 footnote)",
+      "input": {
+        "tariffCode": "4820102010",
+        "destinationCountry": "US",
+        "originCountry": "CN",
+        "goodsValue": 25,
+        "currency": "USD",
+        "shippingCost": 5,
+        "channel": "b2c_distance_sale"
+      },
+      "expected": {
+        "tariffCode": "4820102010",
+        "jurisdiction": "US",
+        "destinationCountry": "US",
+        "originCountry": "CN",
+        "currency": "USD",
+        "thresholdPath": "US Import (Section 321 de minimis suspended, FOB customs value)",
+        "intrinsicValue": 25,
+        "shippingAndInsurance": 5,
+        "customsValue": 25,
+        "customsDuty": 0,
+        "customsDutyRule": "USITC Column 1 General Rate: Free (0%) on FOB customs value",
+        "unionHandlingFee": 0,
+        "unionHandlingFeeRule": null,
+        "vatBase": 0,
+        "vatRatePct": 0,
+        "vatAmount": 0,
+        "vatRule": "No US federal VAT (US state sales tax, MPF, and HMF are excluded)",
+        "totalTaxesAndFees": 0,
+        "totalDdpCost": 30,
+        "effectiveTaxRatePct": 0,
+        "alerts": [
+          "US Section 321 ($800 de minimis) exemption is suspended in 2026: duties and formal/informal entry fees apply from $0.",
+          "US Chapter 99 / Section 301 / 232 surcharge alert for origin CN: check additional tariffs under 9903.90.08 on top of Column 1 General Rate."
+        ],
+        "citations": [
+          {
+            "code": "USITC HTS 4820.10.20.10",
+            "url": "https://hts.usitc.gov/",
+            "title": "USITC HTSUS Revision 2026HTSRev24"
+          },
+          {
+            "code": "9903.90.08",
+            "url": "https://hts.usitc.gov/",
+            "title": "USITC Chapter 99 additional duty heading"
+          }
+        ],
+        "dataSnapshotDate": "2026HTSRev24"
+      }
+    }
+  ],
+  "disclaimer": "Informational estimate only — not a Binding Tariff Information (BTI), UK Advance Tariff Ruling (ATaR), or US CBP binding ruling. Verify final HS classification, origin proof, and trade remedies with a licensed customs broker or customs authority before formal declaration."
+}
