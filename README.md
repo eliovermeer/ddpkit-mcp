@@ -26,6 +26,7 @@ Free EU 27 TARIC, UK Trade Tariff, and US 2026 HTSUS 10-digit lookup and Deliver
 - [`mcp_config.json`](./mcp_config.json) & [`glama.json`](./glama.json) — Remote Streamable HTTP client config and Glama maintainer metadata.
 - [`test-vectors/ddp-2026-reference-test-vectors.json`](./test-vectors/ddp-2026-reference-test-vectors.json) — 14 deterministic EU, UK, and US test cases verified against `https://ddpkit.online/api/estimate`.
 - Companion datasets & country tables: [`eliovermeer/eu-uk-us-2026-ddp-tariff-reference`](https://github.com/eliovermeer/eu-uk-us-2026-ddp-tariff-reference).
+- `v1.1` Reference datasets (`eu-uk-us-2026-ddp-tariff-reference`): EU €150 category cliff across 10 SKUs (`eu-2026-150eur-cliff-by-category`), CN/VN/BD/IN/TR sourcing origin switching (`origin-switching-cn-vn-bd-in-tr-2026`), low-value anti-dumping cases (`eu-2026-trade-remedies-anti-dumping-low-value-cases`), B2C mixed-parcel vs. B2B warehouse break-even (`eu-2026-b2c-parcel-vs-b2b-warehouse-breakeven`), plus EN/ZH/DE guides.
 
 ## Connect via Streamable HTTP MCP
 
