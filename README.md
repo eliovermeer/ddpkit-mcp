@@ -1,6 +1,8 @@
 # DDPKit
 
 [![DDPKit MCP connector](https://glama.ai/mcp/connectors/online.ddpkit/ddpkit/badges/score.svg)](https://glama.ai/mcp/connectors/online.ddpkit/ddpkit)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-eliovermeer-ddpkit-mcp-e7970851/badge.svg)](https://www.tensorblock.co/mcp/servers/github-eliovermeer-ddpkit-mcp-e7970851)
+
 
 Free EU 27 TARIC, UK Trade Tariff, and US 2026 HTSUS 10-digit lookup and Delivered Duty Paid (DDP) landed-cost calculator — available both on the web (zero signup) and as a remote Streamable HTTP MCP server for ChatGPT, Claude Code, and Cursor.
 
